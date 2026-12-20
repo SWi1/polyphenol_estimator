@@ -1,6 +1,6 @@
 # Calculate the 42-component DII
 # Stephanie Wilson
-# May 2026
+# December 2026
 
 # DII pipeline runner for beginners
 calculate_DII = function(report = c("none", "html", "md")) {
@@ -52,7 +52,7 @@ calculate_DII = function(report = c("none", "html", "md")) {
   log_message(
     "====================================\n",
     "42-Component DII Calculation Starting \n",
-    "May 2026 Release\n",
+    "December 2026 Release\n",
     "\nSession start: ", format(start_time, "%Y-%m-%d %H:%M:%S"),
     "\nreport type: ", report,
     "\n")

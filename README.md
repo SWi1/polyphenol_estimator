@@ -31,6 +31,7 @@ In order to run Polyphenol Estimator, you need access to both <a href = "https:/
 Polyphenol Estimator can work with the following diet input files:
  - ASA24 Recall or Records Items Files
  - WWEIA, NHANES "Individual Foods" Recall Files
+
 ## Provided Files
         
 | Inputs      |  About   |
@@ -41,4 +42,3 @@ Polyphenol Estimator can work with the following diet input files:
 | FDA-FDD v3.1 to FooDB Mapping   | Linkage between FDA FDD Version 3.1 Ingredients to FooDB orig_food_common_name  |
 | FooDB eugenol content | Contains eugenol content in foods from [FooDB](https://foodb.ca/). |
 | FooDB polyphenol subclasses - DII | FooDB polyphenol taxonomic classes relevant to calculating the Dietary Inflammatory Index. |
-

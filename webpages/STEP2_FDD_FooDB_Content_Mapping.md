@@ -24,14 +24,10 @@ maps them to FooDB to derive polyphenol content.
 
 - **Diet_Disaggregated.csv.bz2**: Input dietary data that has been
   disaggregated using FDD.
-- **FDA_FooDB_Mapping_Nov_2025.csv**: FDD to FooDB matches.  
-- **FooDB_polyphenol_content_with_dbPUPsubstrates_Aug25.csv.bz2**:
+- **FDA_FooDB_Mapping_Nov_2025.csv**: FDD to FooDB matches.\
+- **FooDB_polyphenol_content_with_dbPUPsubstrates_Dec26.csv.bz2**:
   Phenols pulled out of Compounds.csv and matched to FooDB’s Compounds
   file with cleaned text descriptions. Includes dbPUP substrates
-- **FooDB_phenol_content_foodsums_Dec24Update.csv**: Summed polyphenol
-  intake per unique food id in FooDB. Specific foods not present in
-  FooDB or present but not quantified have had their concentrations
-  adjusted.
 
 #### OUTPUTS
 
@@ -64,7 +60,14 @@ source(here::here("R", "provided_files.R"))
 input = vroom::vroom(here::here("outputs", "Diet_Disaggregated.csv.bz2"), 
                      show_col_types = FALSE) %>%
   dplyr::select(-wweia_food_description)
+```
 
+    ## Warning: One or more parsing issues, call `problems()`
+    ## on your data frame for details, e.g.:
+    ##   dat <- vroom(...)
+    ##   problems(dat)
+
+``` r
 # FDD to FooDB food mappings
 mapping = vroom::vroom(mapping, show_col_types = FALSE) %>%
   dplyr::select(-c(method, score)) 
@@ -119,7 +122,7 @@ vroom::vroom_write(input_mapped, here::here("outputs", "Diet_Disaggregated_mappe
 input_mapped_content = input_mapped %>%
   # Bring in the Polyphenol Content
   dplyr::left_join(FooDB_mg_100g, by = 'food_id', relationship = "many-to-many") %>%
-  dplyr::select(-c(food_V2_ID.y, aggregate_RF)) %>%
+  dplyr::select(-c(food_V2_ID.y)) %>%
   dplyr::rename(food_V2_ID = food_V2_ID.x) %>%
   # Calculate polyphenol amount consumed in milligrams
   # Specific Polyphenols in Tea from Duke and DFC seem to correspond to dry weight 

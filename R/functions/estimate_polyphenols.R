@@ -1,6 +1,6 @@
 # Polyphenol Estimator
 # Stephanie Wilson
-# May 2026
+# December 2026
 
 estimate_polyphenols = function(
     diet_input_file = "user_inputs/VVKAJ_Items.csv",  # default path
@@ -57,7 +57,7 @@ estimate_polyphenols = function(
   log_message(
     "\n====================================\n",
     "Polyphenol Estimator\n",
-    "May 2026 Release\n",
+    "December 2026 Release\n",
     "\nSession start: ", format(start_time, "%Y-%m-%d %H:%M:%S"),
     "\ninput file: ", diet_input_file,
     "\ninput type: ", type,

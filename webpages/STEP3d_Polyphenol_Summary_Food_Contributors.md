@@ -163,12 +163,14 @@ content_by_food = content_by_subject_food %>%
   
   # Average by food
   dplyr::group_by(fdd_ingredient) %>%
-  dplyr::mutate(food_pp_average_mg1000kcal = mean(pp_average_mg_1000kcal, na.rm = TRUE)) %>%
+  dplyr::mutate(
+    food_pp_average_mg = mean(pp_average_mg, na.rm = TRUE),
+    food_pp_average_mg1000kcal = mean(pp_average_mg_1000kcal, na.rm = TRUE)) %>%
   dplyr::ungroup() %>%
   dplyr::distinct(fdd_ingredient, .keep_all = TRUE) %>%
-  dplyr::select(c(fdd_ingredient, food_pp_average_mg1000kcal)) %>%
+  dplyr::select(c(fdd_ingredient, food_pp_average_mg, food_pp_average_mg1000kcal)) %>%
   dplyr::left_join(food_counts, by = "fdd_ingredient") %>%
-  dplyr::arrange(desc(food_pp_average_mg1000kcal), desc(n_subjects))
+  dplyr::arrange(desc(food_pp_average_mg), desc(n_subjects))
 
 # Export food contributors file 
 vroom::vroom_write(content_by_food, here::here("outputs", "summary_total_polyphenol_food_contributors.csv"),

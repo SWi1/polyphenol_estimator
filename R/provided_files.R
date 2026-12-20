@@ -3,7 +3,7 @@
 # Polyphenol Estimator
 # DII Calculation
 # Built by: Stephanie Wilson
-# Date: May 2026
+# Date: December 2026
 # ==============================
 
 # PROVIDED FILES================
@@ -16,7 +16,7 @@ dir.create(Local_R_packages,recursive = TRUE,showWarnings = FALSE)
 FDD_file = here::here("provided_files", "FDA_FDD_All_Records_v_3.1.xlsx")
 
 # FooDB polyphenols content, 3072 compounds
-FooDB_mg_100g = here::here("provided_files", "FooDB_polyphenol_content_with_dbPUPsubstrates_Aug25.csv")
+FooDB_mg_100g = here::here("provided_files", "FooDB_polyphenol_content_with_dbPUPsubstrates_Dec26.csv")
 
 # FooDB polyphenol compounds class taxonomy
 class_tax = here::here("provided_files", "FooDB_polyphenol_list_3072.csv")

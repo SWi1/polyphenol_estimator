@@ -1,7 +1,7 @@
 ---
 title: "Disaggregation of ASA24 Foods"
 author: "Stephanie Wilson"
-date: "May 2026"
+date: "December 2026"
 output:
   md_document:
     variant: gfm
@@ -72,7 +72,7 @@ FDD_V3 = readxl::read_xlsx(FDD_file) %>%
 
 ### Dietary Data Filtering
 
-Filter IN Individuals With More than Recall/Record and filter OUT incomplete recalls/Records
+Filter OUT incomplete recalls/Records
 
 -   RecallStatus: 2=Complete; 5=Breakoff/Quit
 -   RecordDayStatus: 2=Complete; 5=Breakoff/Quit
@@ -82,18 +82,12 @@ if ("RecallNo" %in% names(input_data)) {
   
   # Recall dataset
   input_data_clean = input_data %>%
-    group_by(subject) %>%
-    filter(n_distinct(RecallNo) > 1) %>%
-    ungroup() %>%
     filter(RecallStatus != 5)
   
 } else if ("RecordNo" %in% names(input_data)) {
   
   # Record dataset
   input_data_clean = input_data %>%
-    group_by(subject) %>%
-    filter(n_distinct(RecordNo) > 1 | n_distinct(RecordDayNo) > 1) %>%
-    ungroup() %>%
     filter(RecordDayStatus != 5)
   
 } else {
